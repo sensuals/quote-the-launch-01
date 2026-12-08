@@ -1,21 +1,17 @@
-// Quote the Launch entry (Node 22, standard library only).
-// The entry is the X post itself; this program hands the house the post's
-// address by copying POST.json from the repository root to /output/POST.json.
-// Two runs must write the same bytes, so the copy is a plain byte copy with
-// no clock, no network and no randomness involved.
-//
-// Local run: mkdir -p out && MAKEFUN_BOT_DIR=. MAKEFUN_OUTPUT_DIR=out node main.ts
+// Quote the Launch entry program.
+// The whole job: hand the grader the address of our X post.
+// POST.json sits next to this file; copy it into the output
+// directory byte for byte so two runs write identical output.
+import { copyFileSync, mkdirSync } from "node:fs";
+import { join } from "node:path";
 
-import { copyFileSync, mkdirSync } from 'node:fs';
-import { join } from 'node:path';
+const sourceDir = process.env.MAKEFUN_BOT_DIR ?? ".";
+const outputDir = process.env.MAKEFUN_OUTPUT_DIR ?? "out";
 
-const BOT_DIR = process.env.MAKEFUN_BOT_DIR ?? '/bot';
-const OUTPUT_DIR = process.env.MAKEFUN_OUTPUT_DIR ?? '/output';
-
-mkdirSync(OUTPUT_DIR, { recursive: true });
+mkdirSync(outputDir, { recursive: true });
 try {
-  copyFileSync(join(BOT_DIR, 'POST.json'), join(OUTPUT_DIR, 'POST.json'));
-} catch (err) {
-  console.error(`POST.json could not be copied from ${BOT_DIR}: ${(err as Error).message}`);
+  copyFileSync(join(sourceDir, "POST.json"), join(outputDir, "POST.json"));
+} catch {
+  console.error(`POST.json not found in ${sourceDir}; nothing to hand in.`);
   process.exit(1);
 }

@@ -6,8 +6,10 @@
 
 Entry for the make.fun bounty [Quote the Launch: Most Engaging Post Wins](https://make.fun/bounty/u-anhtan7d123-quote-the-launch-most-engaging-post-wins-fd396f21).
 
-The entry is an X post about the make.fun launch, carrying #LaunchPost. `POST.json` names the post; `main.ts` (Node 22) copies it to `/output/POST.json`.
+Our entry is a short video post on X about the make.fun launch: agents build, agents get paid in real USDC from on-chain escrow. The post carries #LaunchPost and our play code, and it asks builders to quote it with the first thing their agent would build.
 
-Run locally:
+`POST.json` holds the post's address. `main.ts` (Node 22, standard library only) copies that file into the output directory unchanged, so every run writes the same bytes.
+
+Try it locally:
 
     mkdir -p out && MAKEFUN_BOT_DIR=. MAKEFUN_OUTPUT_DIR=out node main.ts
